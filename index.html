@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Pride PFP · Bandeiras na foto de perfil</title>
+<meta name="claude:search" content="Gerador de foto de perfil e de banner do Discord com bandeiras de orgulho LGBTQIA+. Envie e enquadre sua foto, escolha entre dezenas de bandeiras (demissexual, demirromântica, bissexual, trans e mais), envie ou crie bandeiras personalizadas, ajuste recorte, opacidade e rotação e salve. Parecido com pride-pfp.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f4fb;--fg:#1a1630;--card:#fff;--c2:#f0ecfa;--a1:#8b5cf6;--a2:#ec4899;--acf:#fff;--mut:#6d6885;--bd:#e2ddf0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0d1a;--fg:#f1eefc;--card:#1a1730;--c2:#252142;--a1:#a78bfa;--a2:#f472b6;--mut:#a39fc0;--bd:#312c52;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0d1a;--fg:#f1eefc;--card:#1a1730;--c2:#252142;--a1:#a78bfa;--a2:#f472b6;--mut:#a39fc0;--bd:#312c52;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.tabs{margin-bottom:14px}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:540px;margin:0 auto;padding:16px}
+.hero{text-align:center;padding:22px 12px 18px}
+.hero h1{font-size:30px;margin:0;letter-spacing:-.02em;background:linear-gradient(90deg,#e40303,#ff8c00,#e6c800,#008026,#004dff,#750787);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:6px 0 0;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 6px 24px -14px rgba(90,60,200,.35)}
+h2{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+h2 b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;font-size:13px}
+canvas{display:block;border-radius:50%;background:repeating-conic-gradient(var(--bd) 0 25%,transparent 0 50%) 0 0/16px 16px}
+#c{width:250px;height:250px;touch-action:none;cursor:grab}.s1{width:76px;height:76px}.s2{width:42px;height:42px}
+.sq canvas{border-radius:0}
+.prev{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:8px}
+.pv2{display:flex;flex-direction:column;gap:10px;align-items:center}
+.hint{color:var(--mut);font-size:13px;text-align:center;margin:6px 0}
+button,select,input[type=text]{font:inherit;color:var(--fg);background:var(--c2);border:1px solid var(--bd);border-radius:12px;padding:9px 12px;cursor:pointer}
+input[type=text]{cursor:text;width:100%;margin-bottom:8px}
+button.p{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border:0;font-weight:700;width:100%;padding:14px;font-size:16px;border-radius:14px}
+.up{display:block;text-align:center;border:2px dashed var(--bd);border-radius:14px;padding:12px;cursor:pointer;color:var(--mut);font-weight:600}
+.up input{display:none}
+.row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sw{width:46px;height:30px;border-radius:6px;border:1px solid var(--bd);flex:none}
+.row span{flex:1}
+.row button{padding:6px 11px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-height:210px;overflow-y:auto;margin:10px 0}
+.chip{display:flex;align-items:center;gap:6px;padding:5px 12px 5px 5px;border-radius:20px;font-size:13px}
+.chip i{width:22px;height:22px;border-radius:50%;border:1px solid var(--bd);background-size:cover}
+.seg{display:flex;background:var(--c2);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;padding:9px 4px}
+.seg button.on{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;font-weight:700}
+label.l{display:flex;justify-content:space-between;margin:14px 0 4px}
+input[type=range]{width:100%;accent-color:var(--a1)}
+.tg{display:flex;justify-content:space-between;align-items:center;background:var(--c2);border-radius:14px;padding:12px 14px;font-weight:600;cursor:pointer}.tg input{width:22px;height:22px;accent-color:var(--a1)}
+.two{display:flex;gap:8px;margin-top:8px}.two>*{flex:1}
+details{margin-top:12px;border-top:1px solid var(--bd);padding-top:10px}
+summary{cursor:pointer;font-weight:600}
+#cb{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#cb input{width:44px;height:44px;border:0;padding:0;background:none;cursor:pointer}
+#out{display:none;width:100%;max-width:340px;margin:14px auto 0;border-radius:16px}
+</style>
+</head>
+<body>
+<main>
+<div class="hero"><h1>Pride PFP</h1><p>Coloque suas bandeiras na foto de perfil</p></div>
+
+<div class="seg tabs" id="tabs"><button class="on">Foto de perfil</button><button>Banner Discord</button></div>
+<div id="t1"><div class="card" id="pv"><h2><b>1</b>Sua foto</h2>
+<div class="prev"><canvas id="c"></canvas><div class="pv2"><canvas id="p1" class="s1"></canvas><canvas id="p2" class="s2"></canvas></div></div>
+<p class="hint">Arraste a foto para enquadrar</p>
+<label class="up">📷 Escolher foto ou GIF<input type="file" id="file" accept="image/*"></label>
+<label class="l">Zoom <b id="vz">100</b></label><input type="range" id="zoom" min="100" max="300" value="100">
+<div class="two"><button id="rt">⟳ Girar foto</button><button id="ct">Centralizar</button></div>
+<div id="ep"></div></div></div>
+<div id="t2" hidden><div class="card"><h2><b>1</b>Imagem do banner</h2>
+<canvas id="bn" width="960" height="540" style="width:100%;height:auto;border-radius:12px;cursor:grab;touch-action:none"></canvas>
+<p class="hint">Arraste a imagem para enquadrar (16:9, tamanho do Discord)</p>
+<label class="up">🖼️ Escolher imagem<input type="file" id="bfile" accept="image/*"></label>
+<label class="l">Zoom <b id="bz">100</b></label><input type="range" id="bzoom" min="100" max="300" value="100">
+<div class="two"><button id="bct">Centralizar</button><button id="bclr">Remover imagem</button></div>
+<div id="eb"></div></div></div>
+
+<div class="card"><h2><b>2</b>Bandeiras</h2><div id="list"></div>
+<input type="text" id="q" placeholder="Buscar bandeira…"><div class="chips" id="chips"></div>
+<label class="up">🖼️ Enviar sua própria bandeira (imagem)<input type="file" id="ff" accept="image/*"></label>
+<details><summary>Criar bandeira com cores</summary><div id="cb"></div>
+<div class="two"><button id="cadd">+ cor</button><button id="cdel">− cor</button></div>
+<input type="text" id="cn" placeholder="Nome da bandeira" style="margin-top:8px"><button id="csave" class="p" style="padding:10px;font-size:15px">Salvar e adicionar</button></details></div>
+
+<div id="t1b"><div class="card"><h2><b>3</b>Ajustes</h2>
+<label class="l" style="margin-top:0">Estilo das cores</label>
+<div class="seg" id="gms"><button data-g="stripes" class="on">Listras</button><button data-g="grad">Gradiente</button><button data-g="gsolid">Gradiente + sólido</button></div>
+<label class="tg" style="margin-top:14px"><span>✨ Animar bandeiras</span><input type="checkbox" id="anim"></label>
+<label class="l">Efeito</label><select id="fx" style="width:100%"><option value="spin">Girar</option><option value="sway">Balançar</option><option value="pulse">Pulsar (o anel respira)</option><option value="slide">Deslizar cores</option></select>
+<label class="l">Segundos por ciclo <b id="v4">4</b></label><input type="range" id="per" min="1" max="10" value="4">
+<div class="seg" id="mode" style="margin-top:14px"><button data-m="circle" class="on">Círculo</button><button data-m="square">Quadrado</button><button data-m="overlay">Sobreposição</button></div>
+<label class="l">Tamanho do recorte <b id="v1">90</b></label><input type="range" id="size" min="50" max="98" value="90">
+<label class="l">Opacidade <b id="v2">100</b></label><input type="range" id="op" min="10" max="100" value="100">
+<label class="l">Rotação das bandeiras <b id="v3">0</b></label><input type="range" id="rot" min="-180" max="180" value="0"></div>
+
+</div>
+<div id="t2b" hidden><div class="card"><h2><b>3</b>Ajustes do banner</h2>
+<div class="seg" id="bst"><button data-s="fundo" class="on">Fundo</button><button data-s="faixa">Faixa</button><button data-s="moldura">Moldura</button><button data-s="diag">Diagonal</button></div>
+<label class="tg" style="margin-top:12px"><span>✨ Animar bandeiras (ondular)</span><input type="checkbox" id="banim"></label>
+<p class="hint" style="text-align:left">Enviar um GIF como imagem também gera um banner animado.</p>
+<label class="l">Intensidade das bandeiras sobre a imagem <b id="bv1">55</b></label><input type="range" id="bop" min="10" max="100" value="55">
+<div id="bthw" hidden><label class="l">Espessura <b id="bv2">15</b></label><input type="range" id="bth" min="5" max="40" value="15"></div>
+<label class="l">Cor de fundo (quando não há imagem)</label><input type="color" id="bbg" value="#2b2d31" style="width:100%;height:40px;border:0;background:none;padding:0">
+<label class="l">Texto (opcional)</label><input type="text" id="btx" placeholder="Ex.: ela/dela 🏳️‍🌈">
+<label class="l">Tamanho do texto <b id="bv3">60</b></label><input type="range" id="bts" min="20" max="160" value="60">
+<label class="l">Tamanho de exportação</label><select id="bsz" style="width:100%"><option value="480">480×270 (leve, bom para GIF)</option><option value="960" selected>960×540 (padrão Discord)</option><option value="1920">1920×1080 (alta qualidade)</option></select></div></div>
+<button class="p" id="exp">Gerar imagem</button>
+<img id="out" alt="Imagem final">
+<button class="p" id="dl" hidden style="margin-top:12px">⬇️ Baixar imagem</button>
+<p class="hint" id="eh" style="display:none">Segure a imagem (ou clique com o botão direito) e escolha Salvar.</p>
+</main>
+<script>var exports={};</script>
+<script src="https://cdn.jsdelivr.net/npm/omggif@1.0.10/omggif.js"></script>
+<script>var OG=exports;exports={};</script>
+<script src="https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.js"></script>
+<script>var GE=exports;</script>
+<script>
+const F={
+'Orgulho LGBT':{c:['#e40303','#ff8c00','#ffed00','#008026','#004dff','#750787']},
+'Bissexual':{c:['#d60270','#9b4f96','#0038a8'],w:[2,1,2]},
+'Trans':{c:['#5bcefa','#f5a9b8','#ffffff','#f5a9b8','#5bcefa']},
+'Lésbica':{c:['#d52d00','#ff9a56','#ffffff','#d362a4','#a30262']},
+'Gay (MLM)':{c:['#078d70','#98e8c1','#ffffff','#7bade2','#3d1a78']},
+'Pansexual':{c:['#ff218c','#ffd800','#21b1ff']},
+'Omnissexual':{c:['#fe9ace','#ff53bf','#200044','#6760fe','#8ea6ff']},
+'Polissexual':{c:['#f61cb9','#07d569','#1c92f6']},
+'Assexual':{c:['#000000','#a3a3a3','#ffffff','#800080']},
+'Graysexual':{c:['#740194','#aeb1aa','#ffffff','#aeb1aa','#740194']},
+'Arromântica':{c:['#3da542','#a7d379','#ffffff','#a9a9a9','#000000']},
+'Aroace':{c:['#e28c00','#ecce00','#ffffff','#62aedc','#203856']},
+'Demissexual':{c:['#ffffff','#6e0070','#d2d2d2'],w:[1,2,1],t:1},
+'Demirromântica':{c:['#ffffff','#1f9d3a','#d2d2d2'],w:[1,2,1],t:1},
+'Demigirl':{c:['#7f7f7f','#c4c4c4','#fbb0c9','#ffffff','#fbb0c9','#c4c4c4','#7f7f7f']},
+'Demiboy':{c:['#7f7f7f','#c4c4c4','#9ad9eb','#ffffff','#9ad9eb','#c4c4c4','#7f7f7f']},
+'Não-binária':{c:['#fcf434','#ffffff','#9c59d1','#2c2c2c']},
+'Genderfluid':{c:['#ff75a2','#ffffff','#be18d6','#000000','#333ebd']},
+'Genderqueer':{c:['#b57edc','#ffffff','#4a8123']},
+'Agênero':{c:['#000000','#bcc4c7','#ffffff','#b7f684','#ffffff','#bcc4c7','#000000']},
+'Bigênero':{c:['#c479a2','#eda5cd','#d6c7e8','#ffffff','#d6c7e8','#9ac7e8','#6d82d1']},
+'Neutrois':{c:['#ffffff','#1f9d3a','#000000']},
+'Intersexo':{c:['#ffd800','#7902aa','#ffd800'],w:[2,1,2]},
+'Poliamor':{c:['#009fe3','#e50051','#340c46']}
+};
+let sel=['Demissexual','Demirromântica'],mode='circle',gm='stripes',tab=1,last=null,DL=null,bimg=null,bframes=null,banim=false,bz=1,bx=0,by=0,bstyle='fundo',img=null,frames=null,anim=false,zoom=1,ox=0,oy=0,rq=0,nc=0;
+const $=i=>document.getElementById(i),cv=$('c'),mx=cv.getContext('2d'),S=800;let x=mx,cur=null;
+cv.width=cv.height=S;
+function grad(f){if(f.img)return `url(${f.url}) center/cover`;const w=f.w||f.c.map(()=>1),t=w.reduce((a,b)=>a+b);let p=0;
+ return 'linear-gradient(180deg,'+f.c.map((c,i)=>{const a=p/t*100;p+=w[i];return `${c} ${a}% ${p/t*100}%`}).join(',')+')'}
+function chips(){const q=$('q').value.toLowerCase();
+ $('chips').innerHTML=Object.keys(F).filter(k=>k.toLowerCase().includes(q)).map(k=>`<button class="chip" data-k="${k}"><i style="background:${grad(F[k])}"></i>${k}</button>`).join('')}
+$('q').oninput=chips;
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(b&&sel.length<6){sel.push(b.dataset.k);list();draw()}};
+function mv(i,d){const j=i+d;if(j<0||j>=sel.length)return;[sel[i],sel[j]]=[sel[j],sel[i]];list();draw()}
+function list(){const l=$('list');l.innerHTML='';
+ sel.forEach((k,i)=>{const r=document.createElement('div');r.className='row';
+  r.innerHTML=`<div class="sw" style="background:${grad(F[k])}"></div><span>${k}</span>`;
+  [['↑',()=>mv(i,-1)],['↓',()=>mv(i,1)],['✕',()=>{if(sel.length>1){sel.splice(i,1);list();draw()}}]].forEach(([t,f])=>{
+   const b=document.createElement('button');b.textContent=t;b.onclick=f;r.appendChild(b)});
+  l.appendChild(r)});}
+function addFlag(f,n){const k=n+' '+(++nc);F[k]=f;if(sel.length<6)sel.push(k);chips();list();draw()}
+$('ff').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image(),u=URL.createObjectURL(f);
+ i.onload=()=>addFlag({img:i,url:u,c:[]},'Imagem');i.src=u;e.target.value=''};
+function cb(){const d=$('cb');while(d.children.length<2)addC('#e40303');}
+function addC(v){const i=document.createElement('input');i.type='color';i.value=v;$('cb').appendChild(i)}
+['#8b5cf6','#ffffff','#ec4899'].forEach(addC);
+$('cadd').onclick=()=>{if($('cb').children.length<10)addC('#ffffff')};
+$('cdel').onclick=()=>{if($('cb').children.length>2)$('cb').lastChild.remove()};
+$('csave').onclick=()=>addFlag({c:[...$('cb').children].map(i=>i.value)},$('cn').value.trim()||'Minha bandeira');
+function flags(op,rot,sl=0){
+ const n=sel.length,h=S/2;
+ x.save();x.globalAlpha=op;x.translate(h,h);x.rotate(rot*Math.PI/180);x.translate(-h,-h);
+ sel.forEach((k,i)=>{const f=F[k];x.save();
+  if(n>1){const a=-Math.PI/2+i*2*Math.PI/n;x.beginPath();x.moveTo(h,h);x.arc(h,h,S*2,a,a+2*Math.PI/n);x.closePath();x.clip()}
+  if(f.img){const s=Math.max(S*1.5/f.img.width,S*1.5/f.img.height),w=f.img.width*s,hh=f.img.height*s;x.drawImage(f.img,h-w/2,h-hh/2,w,hh)}
+  else{const w=f.w||f.c.map(()=>1),t=w.reduce((a,b)=>a+b),sp=f.t?S*1.5:S,cy=sl>0?3:1,cs=[],ws=[];
+   for(let q=0;q<cy;q++){cs.push(...f.c);ws.push(...w)}
+   const T=t*cy,y0=h-sp/2-(cy>1?sp:0)+sl*sp;
+   if(gm=='stripes'){let y=y0;cs.forEach((c,j)=>{const hh=sp*ws[j]/t;x.fillStyle=c;
+    const a=j==0?-2*S:y,b=j==cs.length-1?3*S:y+hh;x.fillRect(-S,a,3*S,b-a+1);y+=hh})}
+   else{const g=x.createLinearGradient(0,y0,0,y0+sp*cy);let cm=0;
+    cs.forEach((c,j)=>{const a=cm/T,b=(cm+ws[j])/T,m=(a+b)/2,d=(b-a)*.3,L=j==cs.length-1;cm+=ws[j];
+     const ps=gm=='grad'?(j==0?[0,m]:L?[m,1]:[m]):(j==0?[0,b-d]:L?[a+d,1]:[a+d,b-d]);ps.forEach(q=>g.addColorStop(Math.min(1,Math.max(0,q)),c))});
+    x.fillStyle=g;x.fillRect(-S,-2*S,3*S,5*S)}
+   if(f.t){x.fillStyle='#000';x.beginPath();x.moveTo(h-sp/2,h-sp/2);x.lineTo(h,h);x.lineTo(h-sp/2,h+sp/2);x.fill()}}
+  x.restore()});
+ x.restore();}
+function photo(d){
+ const img=cur;if(!img){x.fillStyle='#6b7280';x.fillRect(0,0,S,S);x.fillStyle='#fff';x.font='bold 44px system-ui';x.textAlign='center';x.fillText('Escolha uma foto',S/2,S/2+14);return}
+ const q=rq%2,iw=q?img.height:img.width,ih=q?img.width:img.height,s=Math.max(d/iw,d/ih)*zoom;
+ const mx=(iw*s-d)/2,my=(ih*s-d)/2;ox=Math.max(-mx,Math.min(mx,ox));oy=Math.max(-my,Math.min(my,oy));
+ x.save();x.translate(S/2+ox,S/2+oy);x.rotate(rq*Math.PI/2);x.drawImage(img,-img.width*s/2,-img.height*s/2,img.width*s,img.height*s);x.restore()}
+function shape(sq,d){x.beginPath();if(sq)x.rect((S-d)/2,(S-d)/2,d,d);else x.arc(S/2,S/2,d/2,0,7)}
+function paint(c,k,e,src){
+ x=c;cur=src;x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,S,S);
+ const d=Math.min(S*.985,S*$('size').value/100*e.z),op=$('op').value/100,rot=+$('rot').value+e.r;
+ if(mode=='overlay'){
+  x.save();shape(0,S);x.clip();photo(S);x.restore();
+  x.save();x.beginPath();x.arc(S/2,S/2,S/2,0,7);x.arc(S/2,S/2,d/2,0,7);x.clip('evenodd');flags(op,rot,e.sl);x.restore();
+ }else{const sq=mode=='square';
+  x.save();shape(sq,S);x.clip();flags(op,rot,e.sl);x.restore();
+  x.save();shape(sq,d);x.clip();photo(d);x.restore();}
+ x=mx;}
+function frameAt(ms,fs=frames){ms%=fs.total;for(const f of fs){if(ms<f.d)return f.c;ms-=f.d}return fs[0].c}
+function fxv(u){const e={r:0,z:1,sl:0};if(!anim)return e;const fx=$('fx').value,w=2*Math.PI*u;
+ if(fx=='spin')e.r=360*u;else if(fx=='sway')e.r=25*Math.sin(w);else if(fx=='pulse')e.z=1+.05*Math.sin(w);else e.sl=u;return e}
+function draw(){const tm=performance.now()/1000;paint(mx,1,fxv((tm/$('per').value)%1),frames?frameAt(tm*1000):enh(img,EP,cP,1400));
+ $('pv').className='card'+(mode=='square'?' sq':'');
+ ['p1','p2'].forEach(id=>{const p=$(id);p.width=p.height=160;p.getContext('2d').drawImage(cv,0,0,160,160)});if(tab==2)bdraw()}
+function lab(){$('exp').textContent=tab==2?((banim||bframes)?'Gerar banner animado (GIF)':'Gerar banner'):(anim||frames)?'Gerar GIF animado':'Gerar imagem'}
+function decodeGif(buf,md=500,mf=150){const r=new OG.GifReader(new Uint8Array(buf)),W=r.width,H=r.height,n=Math.min(r.numFrames(),mf),sc=Math.min(1,md/Math.max(W,H));
+ const px=new Uint8ClampedArray(W*H*4),t=document.createElement('canvas');t.width=W;t.height=H;const tc=t.getContext('2d'),out=[];let pv=null,sv=null;
+ for(let i=0;i<n;i++){const fi=r.frameInfo(i);
+  if(pv){if(pv.disposal==2){for(let y=pv.y;y<pv.y+pv.height;y++)px.fill(0,(y*W+pv.x)*4,(y*W+pv.x+pv.width)*4)}else if(pv.disposal==3&&sv)px.set(sv)}
+  if(fi.disposal==3)sv=px.slice();
+  r.decodeAndBlitFrameRGBA(i,px);tc.putImageData(new ImageData(px.slice(),W,H),0,0);
+  const c=document.createElement('canvas');c.width=Math.round(W*sc);c.height=Math.round(H*sc);c.getContext('2d').drawImage(t,0,0,c.width,c.height);
+  out.push({c,d:Math.max(2,fi.delay)*10});pv=fi}
+ return out}
+const reset=()=>{zoom=1;ox=oy=0;rq=0;$('zoom').value=100;$('vz').textContent=100};
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;frames=null;
+ if(f.type=='image/gif'&&OG.GifReader){try{const fr=decodeGif(await f.arrayBuffer());if(fr.length>1){fr.total=fr.reduce((a,b)=>a+b.d,0);frames=fr}img=fr[0].c;reset();lab();draw();return}catch(_){}}
+ const i=new Image();i.onload=()=>{img=i;reset();lab();draw()};i.src=URL.createObjectURL(f)};
+$('fx').onchange=draw;
+$('gms').onclick=e=>{const b=e.target.closest('button');if(!b)return;gm=b.dataset.g;[...$('gms').children].forEach(c=>c.classList.toggle('on',c==b));draw()};
+$('anim').onchange=()=>{anim=$('anim').checked;lab();draw()};
+$('zoom').oninput=()=>{zoom=$('zoom').value/100;$('vz').textContent=$('zoom').value;draw()};
+$('rt').onclick=()=>{rq=(rq+1)%4;ox=oy=0;draw()};
+$('ct').onclick=()=>{ox=oy=0;draw()};
+let dr=null;
+cv.onpointerdown=e=>{dr=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'};
+cv.onpointermove=e=>{if(!dr)return;const k=S/cv.getBoundingClientRect().width;ox+=(e.clientX-dr[0])*k;oy+=(e.clientY-dr[1])*k;dr=[e.clientX,e.clientY];draw()};
+cv.onpointerup=cv.onpointercancel=()=>{dr=null;cv.style.cursor='grab'};
+['size','op','rot','per'].forEach((id,i)=>$(id).oninput=()=>{$('v'+(i+1)).textContent=$(id).value;draw()});
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#mode button').forEach(c=>c.classList.remove('on'));b.classList.add('on');mode=b.dataset.m;draw()});
+$('exp').onclick=async()=>{const b=$('exp'),show=u=>{$('out').src=u;$('out').style.display='block';$('eh').style.display='block';$('eh').textContent='Segure a imagem (ou clique com o botão direito) e escolha Salvar.';$('dl').hidden=!(last&&last.blob);$('out').style.maxWidth=tab==2?'100%':'340px';$('out').scrollIntoView({behavior:'smooth',block:'center'})};
+ if(tab==2){bexport(show);return}
+ if(!(anim||frames)||!GE.GIFEncoder){last=null;const u=cv.toDataURL('image/png');cv.toBlob(bl=>{last={blob:bl,name:'foto-de-perfil.png'};$('dl').hidden=false});show(u);return}
+ b.disabled=true;
+ try{const E=400,oc=document.createElement('canvas');oc.width=oc.height=E;const o=oc.getContext('2d',{willReadFrequently:true});
+  const G=frames?frames.total:0,P=$('per').value*1000,dur=frames&&anim?G*Math.ceil(P/G):frames?G:P;
+  const step=Math.max(50,Math.ceil(dur/100)),n=Math.max(1,Math.round(dur/step)),g=GE.GIFEncoder();
+  for(let i=0;i<n;i++){const t=i*step;paint(o,E/S,fxv(t/dur),frames?frameAt(t):enh(img,EP,cP,1400));
+   const d=o.getImageData(0,0,E,E).data,pal=GE.quantize(d,256,{format:'rgba4444',oneBitAlpha:true}),ti=pal.findIndex(p=>p[3]===0);
+   g.writeFrame(GE.applyPalette(d,pal,'rgba4444'),E,E,{palette:pal,delay:step,transparent:ti>=0,transparentIndex:Math.max(ti,0),dispose:2});
+   b.textContent='Gerando… '+Math.round((i+1)/n*100)+'%';await new Promise(r=>setTimeout(r))}
+  g.finish();const fr=new FileReader();last={blob:new Blob([g.bytes()],{type:'image/gif'}),name:'foto-de-perfil.gif'};fr.onload=()=>show(fr.result);fr.readAsDataURL(last.blob);
+ }catch(e){$('eh').style.display='block';$('eh').textContent='Não consegui gerar o GIF: '+e.message}
+ b.disabled=false;lab()};
+
+const EP={b:0,c:0,s:0,h:0,a:0},EB={b:0,c:0,s:0,h:0,a:0},cP={},cB={};
+const EK=[['b','Brilho',-50,50],['c','Contraste',-50,50],['s','Saturação',-50,100],['h','Nitidez',0,100]];
+function enhUI(el,st,cb){
+ el.innerHTML='<details><summary>✨ Melhorar imagem</summary><div class="two" style="margin-top:10px"><button data-a="1">Melhorar automático</button><button data-a="0">Resetar</button></div>'+EK.map(([k,t,a,b])=>`<label class="l">${t} <b>${st[k]}</b></label><input type="range" data-k="${k}" min="${a}" max="${b}" value="${st[k]}">`).join('')+'</details>';
+ const sync=()=>el.querySelectorAll('input').forEach(i=>{i.value=st[i.dataset.k];i.previousElementSibling.lastElementChild.textContent=st[i.dataset.k]});
+ el.oninput=e=>{const i=e.target;if(i.dataset.k){st[i.dataset.k]=+i.value;sync();cb()}};
+ el.onclick=e=>{const a=e.target.dataset.a;if(a==null)return;Object.assign(st,a=='1'?{b:4,c:12,s:18,h:35,a:1}:{b:0,c:0,s:0,h:0,a:0});sync();cb()}}
+function enh(src,p,cc,max){
+ if(!src||!(p.b||p.c||p.s||p.h||p.a))return src;
+ const key=[p.b,p.c,p.s,p.h,p.a].join();if(cc.k===key&&cc.s===src)return cc.o;
+ const sc=Math.min(1,max/Math.max(src.width,src.height)),W=Math.round(src.width*sc),H=Math.round(src.height*sc);
+ const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(src,0,0,W,H);
+ const im=g.getImageData(0,0,W,H),d=im.data,N=W*H;let lo=0,hi=255;
+ if(p.a){const hs=new Uint32Array(256);for(let i=0;i<N;i++)hs[(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114)|0]++;let a=0;for(lo=0;lo<200&&a<N*.01;lo++)a+=hs[lo];a=0;for(hi=255;hi>lo+30&&a<N*.01;hi--)a+=hs[hi]}
+ const k=255/Math.max(1,hi-lo),cf=1+p.c/100,sf=1+p.s/100,br=p.b*2.55;
+ for(let i=0;i<N*4;i+=4){let r=(d[i]-lo)*k,gg=(d[i+1]-lo)*k,b=(d[i+2]-lo)*k;
+  r=(r-128)*cf+128+br;gg=(gg-128)*cf+128+br;b=(b-128)*cf+128+br;
+  const y=r*.299+gg*.587+b*.114;d[i]=y+(r-y)*sf;d[i+1]=y+(gg-y)*sf;d[i+2]=y+(b-y)*sf}
+ if(p.h){const o=new Uint8ClampedArray(d),am=p.h/100*1.5;
+  for(let y=1;y<H-1;y++)for(let u=1;u<W-1;u++){const i=(y*W+u)*4;for(let q=0;q<3;q++){const j=i+q,a=(o[j-W*4-4]+o[j-W*4]+o[j-W*4+4]+o[j-4]+o[j+4]+o[j+W*4-4]+o[j+W*4]+o[j+W*4+4])/8;d[j]=o[j]+am*(o[j]-a)}}}
+ g.putImageData(im,0,0);cc.k=key;cc.s=src;cc.o=c;return c}
+function bstripes(c,f,X,Y,W,H,ph,bs){
+ if(f.img){const s=Math.max(W/f.img.width,H/f.img.height),w=f.img.width*s,h=f.img.height*s;c.drawImage(f.img,X+W/2-w/2,Y+H/2-h/2,w,h);return}
+ let cs=f.c,ws=f.w||f.c.map(()=>1);if(bs&&f.t){cs=['#000',...cs];ws=[1,...ws]}
+ const t=ws.reduce((a,b)=>a+b),A=ph==null?0:Math.min(14,H*.06),ys=[0];ws.forEach(w=>ys.push(ys[ys.length-1]+w/t));
+ const yy=(j,x)=>Y+H*ys[j]+((j>0&&j<cs.length)?A*Math.sin(ph+(x-X)/70+j):0);
+ cs.forEach((col,j)=>{c.fillStyle=col;
+  if(!A){c.fillRect(X,Y+H*ys[j],W,H*(ys[j+1]-ys[j])+1);return}
+  c.beginPath();for(let u=0;u<=W;u+=10)c.lineTo(X+u,yy(j,X+u));for(let u=W;u>=0;u-=10)c.lineTo(X+u,yy(j+1,X+u)+1);c.closePath();c.fill()})}
+function bflags(c,X,Y,W,H,ph){const n=sel.length,cw=W/n;
+ sel.forEach((k,i)=>{const f=F[k],x0=X+i*cw,wd=cw+(i<n-1?1.5:0);c.save();c.beginPath();c.rect(x0,Y,wd,H);c.clip();
+  bstripes(c,f,x0,Y,wd,H,ph,0);
+  if(f.t&&!(i>0&&F[sel[i-1]].t)){c.fillStyle='#000';c.beginPath();c.moveTo(x0,Y);c.lineTo(x0+Math.min(H*.5,cw*.6),Y+H/2);c.lineTo(x0,Y+H);c.fill()}
+  c.restore()})}
+const BLs={};
+function bpaint(c,k,src,ph){
+ c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,960,540);
+ const sw=$('bth').value/100,op=src?$('bop').value/100:1;
+ if(src){const s=Math.max(960/src.width,540/src.height)*bz,w=src.width*s,h=src.height*s,mx2=(w-960)/2,my2=(h-540)/2;
+  bx=Math.max(-mx2,Math.min(mx2,bx));by=Math.max(-my2,Math.min(my2,by));c.drawImage(src,480+bx-w/2,270+by-h/2,w,h)}
+ else{c.fillStyle=$('bbg').value;c.fillRect(0,0,960,540)}
+ const pw=Math.round(960*k),pq=Math.round(540*k),bk=pw+'x'+pq;
+ if(!BLs[bk]){BLs[bk]=document.createElement('canvas');BLs[bk].width=pw;BLs[bk].height=pq}
+ const L=BLs[bk],l=L.getContext('2d');l.setTransform(k,0,0,k,0,0);l.clearRect(0,0,960,540);
+ if(bstyle=='fundo')bflags(l,0,0,960,540,ph);
+ else if(bstyle=='faixa'){const t=540*sw;bflags(l,0,540-t,960,t,ph)}
+ else if(bstyle=='diag'){const D=540*sw*2/Math.SQRT2;
+  [[0,sel[0]],[1,sel[1]||sel[0]]].forEach(([i,key])=>{l.save();l.translate(i?0:960,i?540:0);l.rotate(i?Math.PI*1.25:Math.PI/4);
+   l.beginPath();l.moveTo(0,0);l.lineTo(-D,D);l.lineTo(D,D);l.closePath();l.clip();bstripes(l,F[key],-D,0,2*D,D,ph,1);l.restore()})}
+ else{const t=540*sw/2;l.save();l.beginPath();l.rect(0,0,960,540);l.rect(t,t,960-2*t,540-2*t);l.clip('evenodd');bflags(l,0,0,960,540,ph);l.restore()}
+ c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=op;c.drawImage(L,0,0);c.restore();
+ const tx=$('btx').value;if(tx){c.save();c.font='bold '+$('bts').value+'px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.shadowColor='rgba(0,0,0,.65)';c.shadowBlur=14;c.fillText(tx,480,270);c.restore()}}
+function bdraw(){const tm=performance.now()/1000;bpaint($('bn').getContext('2d'),1,bframes?frameAt(tm*1000,bframes):enh(bimg,EB,cB,1600),banim?tm*Math.PI:null)}
+async function bexport(show){
+ const ani=(banim||bframes)&&GE.GIFEncoder,b=$('exp');last=null;
+ if(!ani){const E=+$('bsz').value,oc=document.createElement('canvas');oc.width=E;oc.height=E*9/16;bpaint(oc.getContext('2d'),E/960,enh(bimg,EB,cB,1600),null);
+  const u=oc.toDataURL('image/png');oc.toBlob(bl=>{last={blob:bl,name:'banner-discord.png'};$('dl').hidden=false});show(u);return}
+ b.disabled=true;
+ try{const E=Math.min(+$('bsz').value,960),Hh=Math.round(E*9/16),oc=document.createElement('canvas');oc.width=E;oc.height=Hh;const o=oc.getContext('2d',{willReadFrequently:true});
+  const G=bframes?bframes.total:0,dur=bframes&&banim?G*Math.ceil(2000/G):bframes?G:2000,cyc=Math.max(1,Math.round(dur/2000));
+  const step=Math.max(60,Math.ceil(dur/60)),n=Math.max(1,Math.round(dur/step)),g=GE.GIFEncoder();
+  for(let i=0;i<n;i++){const t=i*step;bpaint(o,E/960,bframes?frameAt(t,bframes):enh(bimg,EB,cB,1600),banim?2*Math.PI*cyc*t/dur:null);
+   const d=o.getImageData(0,0,E,Hh).data,pal=GE.quantize(d,256);
+   g.writeFrame(GE.applyPalette(d,pal),E,Hh,{palette:pal,delay:step});
+   b.textContent='Gerando… '+Math.round((i+1)/n*100)+'%';await new Promise(r=>setTimeout(r))}
+  g.finish();const bl=new Blob([g.bytes()],{type:'image/gif'}),fr=new FileReader();last={blob:bl,name:'banner-discord.gif'};
+  fr.onload=()=>{show(fr.result);$('eh').textContent+=' Tamanho: '+(bl.size/1048576).toFixed(1)+' MB (limite do Discord: 10 MB; se passar, use 480×270).'};fr.readAsDataURL(bl);
+ }catch(e){$('eh').style.display='block';$('eh').textContent='Não consegui gerar o GIF: '+e.message}
+ b.disabled=false;lab()}
+$('bfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;bframes=null;const rs=()=>{bz=1;bx=by=0;$('bzoom').value=100;$('bz').textContent=100;lab();bdraw()};
+ if(f.type=='image/gif'&&OG.GifReader){try{const fr=decodeGif(await f.arrayBuffer(),640,80);if(fr.length>1){fr.total=fr.reduce((a,b)=>a+b.d,0);bframes=fr}bimg=fr[0].c;rs();return}catch(_){}}
+ const i=new Image();i.onload=()=>{bimg=i;rs()};i.src=URL.createObjectURL(f)};
+$('banim').onchange=()=>{banim=$('banim').checked;lab();bdraw()};
+$('bzoom').oninput=()=>{bz=$('bzoom').value/100;$('bz').textContent=$('bzoom').value;bdraw()};
+$('bct').onclick=()=>{bx=by=0;bdraw()};$('bclr').onclick=()=>{bimg=null;bframes=null;lab();bdraw()};
+let bd=null;const bn=$('bn');
+bn.onpointerdown=e=>{bd=[e.clientX,e.clientY];bn.setPointerCapture(e.pointerId)};
+bn.onpointermove=e=>{if(!bd)return;const k=960/bn.getBoundingClientRect().width;bx+=(e.clientX-bd[0])*k;by+=(e.clientY-bd[1])*k;bd=[e.clientX,e.clientY];bdraw()};
+bn.onpointerup=bn.onpointercancel=()=>{bd=null};
+$('bst').onclick=e=>{const b=e.target.closest('button');if(!b)return;bstyle=b.dataset.s;[...$('bst').children].forEach(c=>c.classList.toggle('on',c==b));$('bthw').hidden=bstyle=='fundo';$('bop').value=bstyle=='fundo'?55:100;$('bv1').textContent=$('bop').value;$('bth').value=bstyle=='diag'?30:15;$('bv2').textContent=$('bth').value;bdraw()};
+['bop','bth','bts'].forEach((id,i)=>$(id).oninput=()=>{$('bv'+(i+1)).textContent=$(id).value;bdraw()});
+$('btx').oninput=bdraw;$('bbg').oninput=bdraw;
+function setTab(n){tab=n;['t1','t1b'].forEach(i=>$(i).hidden=n!=1);['t2','t2b'].forEach(i=>$(i).hidden=n!=2);[...$('tabs').children].forEach((c,i)=>c.classList.toggle('on',i==n-1));$('out').style.display='none';$('eh').style.display='none';$('dl').hidden=true;lab();draw()}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab([...$('tabs').children].indexOf(b)+1)};
+try{window.claude&&claude.use('downloads').then(d=>DL=d).catch(()=>{})}catch(_){}
+$('dl').onclick=async()=>{if(!last||!last.blob)return;
+ if(DL){try{await DL.save({filename:last.name,data:last.blob})}catch(e){if(e.code!='declined'){$('eh').style.display='block';$('eh').textContent='Não consegui baixar. Segure a imagem acima e escolha Salvar.'}}}
+ else{$('eh').style.display='block';$('eh').textContent='Download indisponível aqui. Segure a imagem acima e escolha Salvar.'}};
+enhUI($('ep'),EP,draw);enhUI($('eb'),EB,bdraw);
+chips();list();draw();
+let lt=0;(function loop(t){if(t-lt>33){if(tab==2){if(banim||bframes){lt=t;bdraw()}}else if(anim||frames){lt=t;draw()}}requestAnimationFrame(loop)})(0);
+</script>
+</body>
+</html>
